@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arrendamiento de Vivienda — Ley 820 de 2003 · Vol. 6</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --tierra:   #B45309;
+  --tierra-v: #D97706;
+  --tierra-s: #FDE68A;
+  --verde:    #065F46;
+  --verde-v:  #059669;
+  --verde-s:  #6EE7B7;
+  --crema:    #FFFBEB;
+  --fondo:    #0C0A06;
+  --fondo-m:  #141009;
+  --fondo-c:  #1C1610;
+  --fondo-t:  #262016;
+  --text:     #D6C9A8;
+  --gris:     #8A7B60;
+  --rojo:     #DC2626;
+  --azul:     #1D4ED8;
+  --border:   rgba(180,83,9,.2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--fondo);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(160deg, #080604 0%, #100C06 45%, #060E08 100%);
+  position: relative; overflow: hidden;
+  border-bottom: 1px solid rgba(180,83,9,.3);
+}
+.hbg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(6,95,70,.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 30%, rgba(180,83,9,.1) 0%, transparent 55%);
+}
+.header-inner {
+  position: relative; z-index: 2;
+  max-width: 940px; margin: 0 auto;
+  padding: 32px 20px 26px;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 20px; align-items: start;
+}
+@media(max-width:600px){ .header-inner{grid-template-columns:1fr} }
+.header-left {}
+.vol-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--tierra-v);
+  margin-bottom: 12px; display: block;
+}
+header h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(28px, 5.5vw, 52px);
+  font-weight: 900; line-height: 1.0;
+  color: var(--crema); margin-bottom: 8px;
+}
+header h1 em { font-style: italic; color: var(--verde-s); }
+.header-desc {
+  font-size: 13px; color: var(--gris);
+  line-height: 1.6; max-width: 460px; margin-bottom: 14px;
+}
+.ipc-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(6,95,70,.2); border: 1px solid rgba(6,95,70,.4);
+  border-radius: 10px; padding: 10px 16px;
+}
+.ipc-num {
+  font-family: 'Fraunces', serif;
+  font-size: 28px; font-weight: 900; color: var(--verde-s); line-height: 1;
+}
+.ipc-text { font-size: 11px; color: var(--gris); line-height: 1.4; }
+.header-right {
+  background: rgba(180,83,9,.12); border: 1px solid rgba(180,83,9,.25);
+  border-radius: 14px; padding: 18px 16px; text-align: center; min-width: 140px;
+}
+.hr-num {
+  font-family: 'Fraunces', serif;
+  font-size: 36px; font-weight: 900; color: var(--tierra-v); line-height: 1; margin-bottom: 4px;
+}
+.hr-label { font-size: 11px; color: var(--gris); line-height: 1.5; }
+.reloj-bar {
+  background: rgba(0,0,0,.4); border-top: 1px solid rgba(255,255,255,.05);
+  padding: 9px 20px; display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--gris);
+  max-width: 940px; margin: 0 auto;
+}
+.rdot { width: 7px; height: 7px; border-radius: 50%;
+  background: var(--verde-v); animation: blink 1.2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+/* ===== TABS ===== */
+.nav-wrap {
+  background: var(--fondo-m);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  position: sticky; top: 0; z-index: 100;
+}
+nav {
+  max-width: 940px; margin: 0 auto;
+  display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 10px;
+}
+nav::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; background: none; border: none;
+  color: var(--gris); font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px; font-weight: 600;
+  padding: 13px 16px; cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all .2s; white-space: nowrap;
+}
+.tab:hover { color: var(--tierra-v); }
+.tab.active { color: var(--tierra-v); border-bottom-color: var(--tierra-v); }
+
+/* ===== MAIN ===== */
+main { max-width: 940px; margin: 0 auto; padding: 24px 16px 70px; }
+
+/* ===== PANELS ===== */
+.panel { display: none; animation: rise .3s ease both; }
+.panel.active { display: block; }
+@keyframes rise { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--fondo-m);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 14px; padding: 20px 18px;
+  margin-bottom: 12px; transition: border-color .2s;
+}
+.card:hover { border-color: rgba(180,83,9,.25); }
+.card-title {
+  font-family: 'Fraunces', serif;
+  font-size: 17px; font-weight: 700; color: var(--crema);
+  margin-bottom: 10px; display: flex; align-items: center; gap: 10px;
+}
+.ibox {
+  width: 36px; height: 36px; border-radius: 9px;
+  background: rgba(180,83,9,.12); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 17px; flex-shrink: 0;
+}
+.card p, .card li { font-size: 13.5px; line-height: 1.68; color: var(--gris); margin-bottom: 5px; }
+.card ul { padding-left: 18px; }
+.card strong { color: var(--text); }
+
+/* HIGHLIGHTS */
+.hl { border-radius: 9px; padding: 12px 15px; margin: 10px 0; font-size: 13px; line-height: 1.65; }
+.hl-t { background: rgba(180,83,9,.1);  border-left: 3px solid var(--tierra-v); color: var(--crema); }
+.hl-v { background: rgba(6,95,70,.1);   border-left: 3px solid var(--verde-v);  color: var(--crema); }
+.hl-r { background: rgba(220,38,38,.1); border-left: 3px solid var(--rojo);     color: var(--crema); }
+.hl-a { background: rgba(29,78,216,.1); border-left: 3px solid var(--azul);     color: var(--crema); }
+
+/* GRID */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+@media(max-width:580px){ .grid2{grid-template-columns:1fr} .grid3{grid-template-columns:1fr 1fr} }
+@media(max-width:360px){ .grid3{grid-template-columns:1fr} }
+
+.stat-card {
+  background: var(--fondo-m); border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px; padding: 16px 14px; text-align: center;
+}
+.snum {
+  font-family: 'Fraunces', serif;
+  font-size: 32px; font-weight: 900; color: var(--tierra-v); line-height: 1; margin-bottom: 4px;
+}
+.slabel { font-size: 11.5px; color: var(--gris); font-weight: 500; line-height: 1.4; }
+
+/* DERECHOS GRID */
+.der-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+@media(max-width:520px){ .der-grid{grid-template-columns:1fr} }
+.der-card {
+  background: var(--fondo-c); border: 1px solid rgba(255,255,255,.07);
+  border-radius: 12px; padding: 15px 14px;
+  transition: border-color .2s;
+}
+.der-card:hover { border-color: rgba(180,83,9,.3); }
+.der-who { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+.der-who.arr { color: var(--tierra-v); }
+.der-who.ari { color: var(--verde-v); }
+.der-title { font-size: 13.5px; font-weight: 700; color: var(--crema); margin-bottom: 4px; }
+.der-desc { font-size: 12px; color: var(--gris); line-height: 1.55; }
+
+/* CALCULADORA */
+.form-group { margin-bottom: 14px; }
+label {
+  font-size: 12px; font-weight: 700; color: var(--gris);
+  display: block; margin-bottom: 6px;
+  text-transform: uppercase; letter-spacing: .4px;
+}
+input, select {
+  width: 100%; background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1); border-radius: 9px;
+  color: var(--crema); font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; padding: 11px 13px; outline: none; transition: border-color .2s;
+}
+input:focus, select:focus { border-color: var(--tierra-v); }
+select option { background: var(--fondo-m); }
+.btn {
+  background: linear-gradient(135deg, var(--tierra), var(--tierra-v));
+  color: #fff; border: none; border-radius: 9px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700;
+  padding: 13px 20px; cursor: pointer; width: 100%;
+  transition: opacity .2s, transform .1s;
+}
+.btn:hover { opacity: .9; }
+.btn:active { transform: scale(.98); }
+
+/* RESULTADO */
+#res-canon { display: none; margin-top: 16px; }
+.res-box {
+  background: rgba(6,95,70,.06); border: 1px solid rgba(6,95,70,.25);
+  border-radius: 12px; overflow: hidden;
+}
+.res-head {
+  background: rgba(6,95,70,.15); padding: 12px 18px;
+  font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; color: var(--crema);
+}
+.res-body { padding: 4px 18px 16px; }
+.res-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.05); gap: 12px;
+}
+.res-row:last-child { border-bottom: none; }
+.rl { font-size: 13px; color: var(--gris); flex: 1; }
+.rv { font-size: 14px; font-weight: 700; color: var(--crema); text-align: right; }
+.rv-total { font-size: 20px; font-family: 'Fraunces', serif; font-weight: 900; color: var(--verde-v); }
+.res-sep { height: 1px; background: rgba(6,95,70,.2); margin: 6px 0; }
+
+/* PASOS */
+.paso {
+  display: flex; gap: 14px;
+  background: var(--fondo-m); border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px; padding: 16px; margin-bottom: 10px;
+  transition: border-color .2s;
+}
+.paso:hover { border-color: rgba(180,83,9,.25); }
+.pnum {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--tierra); color: #fff;
+  font-family: 'Fraunces', serif; font-weight: 900; font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px;
+}
+.pcont h3 { font-family: 'Fraunces', serif; font-size: 14.5px; font-weight: 700; color: var(--crema); margin-bottom: 4px; }
+.pcont p  { font-size: 13px; color: var(--gris); line-height: 1.55; }
+
+/* ACCORDION */
+.acc { margin-bottom: 8px; }
+.acc-head {
+  width: 100%; background: var(--fondo-m);
+  border: 1px solid rgba(255,255,255,.07); border-radius: 9px;
+  color: var(--crema); font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px; font-weight: 600;
+  text-align: left; padding: 13px 16px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: border-color .2s;
+}
+.acc-head:hover { border-color: rgba(180,83,9,.3); }
+.acc-head.open { border-color: var(--tierra-v); color: var(--tierra-s); }
+.arr { transition: transform .3s; font-size: 11px; color: var(--tierra-v); }
+.acc-head.open .arr { transform: rotate(180deg); }
+.acc-body {
+  display: none;
+  background: rgba(180,83,9,.04); border: 1px solid rgba(180,83,9,.15);
+  border-top: none; border-radius: 0 0 9px 9px;
+  padding: 14px 16px; font-size: 13px; color: var(--gris); line-height: 1.68;
+}
+.acc-body p { margin-bottom: 8px; }
+.acc-body ul { padding-left: 18px; }
+.acc-body li { margin-bottom: 4px; }
+.acc-body strong { color: var(--text); }
+
+/* TABLA */
+.tabla { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+.tabla th {
+  background: rgba(180,83,9,.12); color: var(--tierra-s);
+  font-weight: 700; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+  padding: 9px 13px; text-align: left; border-bottom: 1px solid rgba(180,83,9,.2);
+}
+.tabla td { padding: 9px 13px; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--gris); }
+.tabla tr:hover td { background: rgba(180,83,9,.03); }
+.tabla strong { color: var(--text); }
+
+/* DISCLAIMER */
+.disclaimer {
+  background: rgba(180,83,9,.06); border: 1px solid rgba(180,83,9,.15);
+  border-radius: 10px; padding: 12px 15px;
+  font-size: 12px; color: var(--gris); line-height: 1.6; margin-top: 18px;
+}
+.disclaimer strong { color: var(--tierra-v); }
+
+/* FOOTER */
+footer {
+  text-align: center; padding: 20px 16px 30px;
+  font-size: 11px; color: #3a3020;
+  border-top: 1px solid rgba(255,255,255,.04);
+  max-width: 940px; margin: 0 auto;
+}
+footer span { color: var(--tierra-v); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hbg"></div>
+  <div class="header-inner">
+    <div class="header-left">
+      <span class="vol-tag">📚 Biblioteca Legal Colombia · Vol. 6</span>
+      <h1>Arriendo<br>de <em>Vivienda</em></h1>
+      <p class="header-desc">Guía basada en la <strong style="color:var(--crema)">Ley 820 de 2003</strong>. Tus derechos y deberes como arrendador o arrendatario en Colombia.</p>
+      <div class="ipc-badge">
+        <div>
+          <div class="ipc-num">5.10%</div>
+        </div>
+        <div class="ipc-text">
+          <strong style="color:var(--crema)">Incremento máximo 2026</strong><br>
+          IPC 2025 certificado por el DANE<br>
+          Art. 20, Ley 820 de 2003
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="hr-num">1%</div>
+      <div class="hr-label">Tope máximo<br>del canon sobre<br>valor comercial</div>
+    </div>
+  </div>
+  <div class="reloj-bar">
+    <div class="rdot"></div>
+    <span id="reloj-txt">Cargando…</span>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="nav-wrap">
+  <nav>
+    <button class="tab active" onclick="showTab('inicio',this)">🏠 Inicio</button>
+    <button class="tab" onclick="showTab('derechos',this)">⚖️ Derechos y deberes</button>
+    <button class="tab" onclick="showTab('canon',this)">💰 Canon e incremento</button>
+    <button class="tab" onclick="showTab('calculadora',this)">🧮 Calculadora</button>
+    <button class="tab" onclick="showTab('terminacion',this)">🚪 Terminación</button>
+    <button class="tab" onclick="showTab('faq',this)">❓ Preguntas</button>
+  </nav>
+</div>
+
+<main>
+
+  <!-- ======= INICIO ======= -->
+  <div class="panel active" id="panel-inicio">
+
+    <div class="grid3">
+      <div class="stat-card"><div class="snum">5.10%</div><div class="slabel">Incremento máximo del canon en 2026 (IPC 2025)</div></div>
+      <div class="stat-card"><div class="snum">3</div><div class="slabel">Meses de preaviso para terminar contrato sin multa</div></div>
+      <div class="stat-card"><div class="snum">1%</div><div class="slabel">Tope máximo del canon mensual sobre valor comercial</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">🏠</div>¿Qué regula la Ley 820 de 2003?</div>
+      <p>La <strong>Ley 820 de 2003</strong> es la norma principal que regula los contratos de arrendamiento de <strong>vivienda urbana</strong> en Colombia. Aplica a casas, apartamentos y habitaciones en zonas urbanas. Define los derechos y deberes de arrendadores e inquilinos, los límites del canon, los incrementos permitidos y las causales de terminación.</p>
+      <div class="hl hl-r">
+        🚫 <strong>¡Importante!</strong> La Ley 820 aplica exclusivamente a <strong>vivienda</strong>. Los contratos de <strong>locales comerciales, oficinas, bodegas o parqueaderos</strong> se rigen por el Código de Comercio y lo acordado entre las partes.
+      </div>
+      <div class="hl hl-v">
+        🇨🇴 Más de <strong>7.4 millones de hogares</strong> colombianos viven en arriendo (≈40% del país). Conocer tus derechos protege tu patrimonio y tu vivienda.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">📋</div>Tipos de contrato de arrendamiento</div>
+      <div class="tabla" style="margin-top:0">
+        <table class="tabla">
+          <thead><tr><th>Tipo</th><th>Características</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Individual</strong></td><td>Una persona o familia arrienda todo el inmueble. El más común.</td></tr>
+            <tr><td><strong>Mancomunado</strong></td><td>Varias personas arriendan juntas y responden solidariamente por el canon.</td></tr>
+            <tr><td><strong>Compartido</strong></td><td>Se arrienda una habitación o parte del inmueble, compartiendo zonas comunes.</td></tr>
+            <tr><td><strong>De pensión</strong></td><td>Incluye servicios adicionales (alimentación, lavandería). Reglas especiales.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="hl hl-t" style="margin-top:12px;">
+        📝 Aunque la ley no exige contrato escrito, siempre es recomendable hacerlo. Un contrato verbal es válido, pero difícil de probar ante conflictos. <strong>¡Siempre firma por escrito!</strong>
+      </div>
+    </div>
+
+  </div><!-- /inicio -->
+
+  <!-- ======= DERECHOS ======= -->
+  <div class="panel" id="panel-derechos">
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">⚖️</div>Derechos y deberes de cada parte</div>
+    </div>
+
+    <div class="der-grid">
+      <div class="der-card">
+        <div class="der-who arr">🏢 Arrendador — Derechos</div>
+        <div class="der-title">Recibir el canon a tiempo</div>
+        <div class="der-desc">Puede cobrar el canon en la fecha pactada. Ante mora, puede iniciar proceso de restitución.</div>
+      </div>
+      <div class="der-card">
+        <div class="der-who ari">🧑 Arrendatario — Derechos</div>
+        <div class="der-title">Recibir el inmueble en buen estado</div>
+        <div class="der-desc">El arrendador debe entregar el inmueble en condiciones aptas para habitar y con servicios públicos al día.</div>
+      </div>
+      <div class="der-card">
+        <div class="der-who arr">🏢 Arrendador — Derechos</div>
+        <div class="der-title">Exigir cuidado del inmueble</div>
+        <div class="der-desc">El arrendatario debe usar el inmueble solo como vivienda y en buen estado. Daños por mal uso son responsabilidad del inquilino.</div>
+      </div>
+      <div class="der-card">
+        <div class="der-who ari">🧑 Arrendatario — Derechos</div>
+        <div class="der-title">Paz y salvo de servicios</div>
+        <div class="der-desc">Al terminar el contrato, el arrendador debe entregar paz y salvo de todos los servicios públicos. Sin esto, no puede exigir la entrega del inmueble.</div>
+      </div>
+      <div class="der-card">
+        <div class="der-who arr">🏢 Arrendador — Deberes</div>
+        <div class="der-title">Respetar el tope del canon</div>
+        <div class="der-desc">No puede cobrar más del 1% del valor comercial mensual, ni aumentar más del IPC del año anterior.</div>
+      </div>
+      <div class="der-card">
+        <div class="der-who ari">🧑 Arrendatario — Deberes</div>
+        <div class="der-title">Pagar canon y servicios</div>
+        <div class="der-desc">Debe pagar el canon en la fecha acordada y mantener los servicios públicos al día durante la vigencia del contrato.</div>
+      </div>
+      <div class="der-card">
+        <div class="der-who arr">🏢 Arrendador — Deberes</div>
+        <div class="der-title">No puede pedir depósito en efectivo</div>
+        <div class="der-desc">Está <strong>prohibido</strong> exigir dinero en efectivo como garantía o depósito. Solo se permiten garantías como codeudores o pólizas.</div>
+      </div>
+      <div class="der-card">
+        <div class="der-who ari">🧑 Arrendatario — Deberes</div>
+        <div class="der-title">Restituir el inmueble</div>
+        <div class="der-desc">Al terminar el contrato debe devolver el inmueble en el mismo estado en que lo recibió, salvo deterioro natural por el uso.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">🚫</div>Lo que el arrendador NO puede hacer</div>
+      <ul>
+        <li>Cobrar más del <strong>1% mensual del valor comercial</strong> del inmueble como canon.</li>
+        <li>Aumentar el canon más del <strong>IPC del año anterior</strong> (5.10% en 2026).</li>
+        <li>Exigir <strong>dinero en efectivo</strong> como depósito o garantía.</li>
+        <li>Suspender los <strong>servicios públicos</strong> para presionar al inquilino a desocupar.</li>
+        <li>Cambiar las <strong>cerraduras o impedir el acceso</strong> al inmueble sin orden judicial.</li>
+        <li>Cobrar el incremento antes de que cumplan los <strong>12 meses</strong> del último ajuste.</li>
+        <li>Aplicar el incremento de forma <strong>retroactiva</strong>.</li>
+      </ul>
+      <div class="hl hl-r">
+        🚨 Cortar servicios públicos o cambiar cerraduras para presionar al inquilino es una conducta ilegal que puede constituir <strong>delito de constreñimiento</strong>. El arrendatario puede denunciar ante la Policía y la Fiscalía.
+      </div>
+    </div>
+
+  </div><!-- /derechos -->
+
+  <!-- ======= CANON ======= -->
+  <div class="panel" id="panel-canon">
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">💰</div>¿Cuánto puede cobrar de canon? (Art. 18 Ley 820)</div>
+      <p>El canon mensual de arrendamiento de vivienda tiene dos límites que deben cumplirse <strong>simultáneamente</strong>:</p>
+      <div class="grid2" style="margin-top:12px;">
+        <div class="hl hl-t">
+          <strong>Límite 1 — Valor comercial:</strong><br>
+          El canon NO puede superar el <strong>1% mensual</strong> del valor comercial del inmueble.
+        </div>
+        <div class="hl hl-t">
+          <strong>Límite 2 — Avalúo catastral:</strong><br>
+          El valor comercial usado no puede exceder el <strong>doble del avalúo catastral vigente</strong>.
+        </div>
+      </div>
+      <div class="hl hl-v">
+        💡 <strong>Ejemplo:</strong> Si el avalúo catastral es $80.000.000, el valor comercial máximo reconocido es $160.000.000, y el canon máximo permitido sería $1.600.000/mes (1% de $160M).
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">📈</div>Incremento del canon 2026 (Art. 20 Ley 820)</div>
+      <div class="hl hl-v">
+        ✅ <strong>Incremento máximo 2026 = 5.10%</strong><br>
+        Equivale al IPC 2025 certificado por el DANE el 8 de enero de 2026.
+      </div>
+      <p style="margin-top:10px;">Reglas clave para el incremento:</p>
+      <ul style="margin-top:6px;">
+        <li>Solo se puede incrementar <strong>una vez cada 12 meses</strong> desde el último ajuste.</li>
+        <li>El incremento <strong>NO es automático</strong> el 1 de enero. Aplica en la fecha de aniversario del contrato.</li>
+        <li>Debe notificarse por escrito (correo certificado, correo electrónico u otro medio pactado).</li>
+        <li>El incremento es un <strong>tope máximo, no una obligación</strong>. Las partes pueden acordar menos o no aumentar.</li>
+        <li>No aplica de forma retroactiva: rige desde la fecha de renovación, no antes.</li>
+        <li>Solo aplica a contratos de <strong>vivienda</strong>, no a inmuebles comerciales.</li>
+      </ul>
+      <div class="hl hl-r" style="margin-top:12px;">
+        🚨 Si el arrendador aplica un incremento superior al 5.10% en 2026, el arrendatario puede exigir la terminación del contrato <strong>sin sanción económica</strong> y reclamar los excesos cobrados.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">📊</div>Histórico de incrementos máximos permitidos</div>
+      <div style="overflow-x:auto;">
+        <table class="tabla">
+          <thead><tr><th>Año de aplicación</th><th>IPC base (año ant.)</th><th>Incremento máximo</th></tr></thead>
+          <tbody>
+            <tr><td>2022</td><td>IPC 2021: 5.62%</td><td>5.62%</td></tr>
+            <tr><td>2023</td><td>IPC 2022: 13.12%</td><td>13.12%</td></tr>
+            <tr><td>2024</td><td>IPC 2023: 9.28%</td><td>9.28%</td></tr>
+            <tr><td>2025</td><td>IPC 2024: 5.20%</td><td>5.20%</td></tr>
+            <tr><td><strong>2026</strong></td><td>IPC 2025: 5.10%</td><td><strong style="color:var(--verde-v)">5.10% ✅ Vigente</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /canon -->
+
+  <!-- ======= CALCULADORA ======= -->
+  <div class="panel" id="panel-calculadora">
+    <div class="card">
+      <div class="card-title"><div class="ibox">🧮</div>Calculadora de Canon e Incremento 2026</div>
+      <p style="font-size:13px;margin-bottom:16px;">Verifica el canon máximo permitido y calcula el nuevo valor con el incremento del IPC 2026.</p>
+
+      <div class="form-group">
+        <label>¿Qué quieres calcular?</label>
+        <select id="tipoCalc" onchange="toggleCalcMode()">
+          <option value="incremento">Calcular incremento del canon existente</option>
+          <option value="tope">Verificar tope máximo del canon según valor del inmueble</option>
+        </select>
+      </div>
+
+      <!-- Modo incremento -->
+      <div id="modo-incremento">
+        <div class="form-group">
+          <label>Canon actual mensual ($)</label>
+          <input type="number" id="canonActual" placeholder="Ej: 1200000" min="0">
+        </div>
+        <div class="form-group">
+          <label>Porcentaje de incremento a aplicar (%)</label>
+          <input type="number" id="pctIncremento" value="5.10" step="0.01" min="0" max="5.10">
+          <small style="color:var(--gris);font-size:11px;margin-top:4px;display:block;">Máximo legal 2026: 5.10%. Puedes pactar menos.</small>
+        </div>
+      </div>
+
+      <!-- Modo tope -->
+      <div id="modo-tope" style="display:none;">
+        <div class="form-group">
+          <label>Avalúo catastral vigente del inmueble ($)</label>
+          <input type="number" id="avaluo" placeholder="Ej: 120000000" min="0">
+        </div>
+      </div>
+
+      <button class="btn" onclick="calcularCanon()">Calcular</button>
+
+      <div id="res-canon">
+        <div class="res-box">
+          <div class="res-head">📊 Resultado</div>
+          <div class="res-body" id="res-canon-body"></div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>⚠️ Aviso:</strong> Esta calculadora es orientativa basada en el Art. 18 y 20 de la Ley 820 de 2003 e IPC DANE 2025 = 5.10%. Para casos específicos consulta un abogado o agente inmobiliario certificado.
+      </div>
+    </div>
+  </div><!-- /calculadora -->
+
+  <!-- ======= TERMINACIÓN ======= -->
+  <div class="panel" id="panel-terminacion">
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">🚪</div>¿Cómo terminar el contrato?</div>
+      <p>La Ley 820 establece que cualquiera de las partes puede terminar el contrato, pero con reglas específicas según quién lo inicie:</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">🏢</div>Terminación por el arrendador</div>
+      <div class="paso"><div class="pnum">A</div><div class="pcont"><h3>Con justa causa (sin indemnización)</h3><p>El arrendatario no paga el canon, subarrienda sin autorización, usa el inmueble para actividades ilícitas, causa daños graves al inmueble o viola reiteradamente el reglamento de propiedad horizontal.</p></div></div>
+      <div class="paso"><div class="pnum">B</div><div class="pcont"><h3>Sin justa causa — Preaviso de 3 meses</h3><p>El arrendador puede dar por terminado el contrato sin causa específica, pero debe notificar con <strong>mínimo 3 meses de anticipación</strong>. Si no da este preaviso, debe pagar una <strong>indemnización de 3 cánones</strong> al arrendatario.</p></div></div>
+      <div class="paso"><div class="pnum">C</div><div class="pcont"><h3>Para uso propio o de familia</h3><p>El arrendador puede pedir el inmueble para habitarlo él mismo o un familiar dentro del segundo grado de consanguinidad. Debe dar <strong>preaviso de 3 meses</strong> y si no ocupa el inmueble en los 6 meses siguientes, deberá indemnizar al arrendatario.</p></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">🧑</div>Terminación por el arrendatario</div>
+      <div class="paso"><div class="pnum">A</div><div class="pcont"><h3>Con justa causa (sin penalidad)</h3><p>El arrendador no entrega el inmueble en condiciones aptas, no entrega paz y salvo de servicios, suspende los servicios públicos, realiza reparaciones que perturban gravemente el uso, o incumple sus obligaciones legales.</p></div></div>
+      <div class="paso"><div class="pnum">B</div><div class="pcont"><h3>Sin justa causa — Preaviso de 3 meses</h3><p>El arrendatario puede irse sin causa específica dando <strong>3 meses de preaviso por escrito</strong>. Si no da el preaviso, debe pagar una <strong>indemnización de 3 cánones</strong> al arrendador.</p></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">📌</div>Pasos para entregar correctamente el inmueble</div>
+      <div class="paso"><div class="pnum">1</div><div class="pcont"><h3>Notifica por escrito con 3 meses de anticipación</h3><p>Envía comunicación escrita al arrendador (correo certificado, carta con acuse de recibo, correo electrónico con confirmación). Guarda el comprobante.</p></div></div>
+      <div class="paso"><div class="pnum">2</div><div class="pcont"><h3>Solicita paz y salvos de servicios</h3><p>Pide al arrendador los paz y salvos de agua, energía, gas y administración. Sin esto, no debes entregar las llaves.</p></div></div>
+      <div class="paso"><div class="pnum">3</div><div class="pcont"><h3>Acta de entrega</h3><p>En la entrega, elabora un acta que describa el estado del inmueble, los medidores y cualquier novedad. Ambas partes la firman. Esto te protege de cobros por daños que no causaste.</p></div></div>
+      <div class="paso"><div class="pnum">4</div><div class="pcont"><h3>Exige el recibo del depósito o garantía</h3><p>Si dejaste garantías (codeudor, póliza), exige su cancelación formal una vez liquidada la relación contractual sin deudas pendientes.</p></div></div>
+    </div>
+
+    <div class="hl hl-a">
+      🏛️ <strong>Proceso de restitución:</strong> Si el arrendatario no entrega el inmueble tras la terminación válida del contrato, el arrendador puede acudir a la <strong>Jurisdicción Civil</strong> para un proceso de restitución de inmueble arrendado (verbal sumario). Es un proceso rápido y no requiere desalojo por la fuerza propia.
+    </div>
+
+  </div><!-- /terminacion -->
+
+  <!-- ======= FAQ ======= -->
+  <div class="panel" id="panel-faq">
+
+    <div class="card"><div class="card-title"><div class="ibox">❓</div>Preguntas frecuentes</div></div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">El arrendador me pide 2 meses de depósito en efectivo. ¿Es legal? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p><strong>No.</strong> La Ley 820 de 2003 prohíbe expresamente que el arrendador exija dinero en efectivo como depósito o garantía del contrato de arrendamiento de vivienda.</p>
+        <p>Las únicas garantías permitidas son: codeudores solidarios, pólizas de arrendamiento o fianzas bancarias. Si el arrendador insiste en cobrar depósito en efectivo, puede denunciar esta práctica ante la Superintendencia de Industria y Comercio o ante un juez.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿Me pueden sacar si llevo 2 meses sin pagar? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p>No inmediatamente. El arrendador <strong>no puede sacarte por su propia cuenta</strong>. Para recuperar el inmueble debe acudir ante un juez civil e iniciar un <strong>proceso de restitución</strong>.</p>
+        <p>Sin embargo, la mora en el pago es justa causa para terminar el contrato, y en el proceso judicial el arrendatario tiene tiempo limitado para ponerse al día. Lo recomendable es hablar con el arrendador y buscar un acuerdo de pago antes de llegar a un proceso judicial.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿El arrendador puede aumentar el canon en enero aunque mi contrato se firmó en julio? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p><strong>No.</strong> El incremento del IPC no se aplica automáticamente en enero. Solo puede aplicarse cuando el contrato cumple <strong>12 meses desde su inicio o desde el último incremento</strong>.</p>
+        <p>Si tu contrato se firmó en julio de 2025, el incremento máximo del 5.10% aplica a partir de julio de 2026, no en enero. Si el arrendador intenta cobrar el aumento antes de esa fecha, está violando la ley.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿Puedo subarrendar mi apartamento sin permiso? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p><strong>No.</strong> El subarriendo requiere autorización expresa y escrita del arrendador. Subarrendar sin permiso es <strong>justa causa</strong> para que el arrendador termine el contrato inmediatamente.</p>
+        <p>Si necesitas subarrendar (por ejemplo, porque viajaste o conseguiste trabajo en otra ciudad), habla con el arrendador y solicita autorización escrita antes de proceder.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿Qué pasa si el arrendador vende el inmueble donde vivo? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p>El contrato de arrendamiento <strong>no termina automáticamente</strong> por la venta del inmueble. El nuevo propietario debe respetar el contrato vigente hasta su vencimiento natural.</p>
+        <p>Sin embargo, si el contrato no fue registrado ante notaría o en el registro inmobiliario, el nuevo propietario puede solicitar la restitución del inmueble dando el preaviso legal correspondiente (3 meses). Por eso se recomienda registrar los contratos de arrendamiento de largo plazo.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿Qué hacer si el arrendador no devuelve mi garantía o me cobra daños que no hice? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p>Primero, documenta todo: el acta de entrega del inmueble firmada, fotos del estado al entregar, y comunicaciones escritas. Si el arrendador se niega a reconocer la entrega en buen estado y retiene garantías o cobra daños injustificados, puedes:</p>
+        <ul>
+          <li>Presentar una reclamación escrita al arrendador con los documentos de soporte.</li>
+          <li>Acudir a un <strong>Centro de Conciliación</strong> (gratuito en consultorios jurídicos universitarios).</li>
+          <li>Demandar ante el <strong>Juez Civil Municipal</strong> por incumplimiento contractual.</li>
+          <li>Interponer <strong>Acción de Protección al Consumidor</strong> ante la SIC si hay inmobiliaria de por medio.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>⚠️ Aviso legal:</strong> Esta app tiene propósito informativo. Se basa en la Ley 820 de 2003 e IPC 2025 = 5.10% certificado por el DANE. No reemplaza asesoría jurídica. Para casos específicos, consulta un abogado o agente inmobiliario certificado por Fedelonjas.
+    </div>
+
+  </div><!-- /faq -->
+
+</main>
+
+<footer>
+  Desarrollada por <span>Vibras Positivas HM</span> — Derechos de Autor Reservados
+</footer>
+
+<script>
+// RELOJ COLOMBIA
+function updateClock() {
+  const col = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Bogota' }));
+  const dias  = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  document.getElementById('reloj-txt').textContent =
+    `🇨🇴 ${dias[col.getDay()]} ${col.getDate()} ${meses[col.getMonth()]} ${col.getFullYear()} — ` +
+    `${String(col.getHours()).padStart(2,'0')}:${String(col.getMinutes()).padStart(2,'0')}:${String(col.getSeconds()).padStart(2,'0')}`;
+}
+updateClock(); setInterval(updateClock, 1000);
+
+// TABS
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ACCORDION
+function toggleAcc(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  document.querySelectorAll('.acc-head').forEach(b => {
+    b.classList.remove('open');
+    b.nextElementSibling.style.display = 'none';
+  });
+  if (!isOpen) { btn.classList.add('open'); body.style.display = 'block'; }
+}
+
+// TOGGLE MODO CALCULADORA
+function toggleCalcMode() {
+  const modo = document.getElementById('tipoCalc').value;
+  document.getElementById('modo-incremento').style.display = modo === 'incremento' ? 'block' : 'none';
+  document.getElementById('modo-tope').style.display = modo === 'tope' ? 'block' : 'none';
+  document.getElementById('res-canon').style.display = 'none';
+}
+
+// FORMATO PESO
+function fmt(n) { return '$' + Math.round(n).toLocaleString('es-CO'); }
+
+// CALCULADORA CANON
+const IPC_2026 = 5.10;
+
+function calcularCanon() {
+  const modo = document.getElementById('tipoCalc').value;
+  const body = document.getElementById('res-canon-body');
+
+  if (modo === 'incremento') {
+    const canon = parseFloat(document.getElementById('canonActual').value);
+    const pct   = parseFloat(document.getElementById('pctIncremento').value);
+
+    if (!canon || canon <= 0) { alert('Por favor ingresa el canon actual.'); return; }
+    if (isNaN(pct) || pct < 0) { alert('Por favor ingresa un porcentaje válido.'); return; }
+    if (pct > IPC_2026) { alert(`⚠️ El porcentaje supera el límite legal 2026 (${IPC_2026}%). Ajustando al máximo permitido.`); document.getElementById('pctIncremento').value = IPC_2026; return; }
+
+    const aumento    = canon * (pct / 100);
+    const canonNuevo = canon + aumento;
+    const maxLegal   = canon * (1 + IPC_2026 / 100);
+
+    body.innerHTML = `
+      <div class="res-row"><span class="rl">Canon actual</span><span class="rv">${fmt(canon)}</span></div>
+      <div class="res-row"><span class="rl">Porcentaje aplicado</span><span class="rv">${pct.toFixed(2)}%</span></div>
+      <div class="res-row"><span class="rl">Valor del incremento</span><span class="rv">${fmt(aumento)}</span></div>
+      <div class="res-sep"></div>
+      <div class="res-row"><span class="rl" style="font-weight:700;color:var(--crema)">Nuevo canon mensual</span><span class="rv rv-total">${fmt(canonNuevo)}</span></div>
+      <div class="res-row"><span class="rl">Canon máximo legal (5.10%)</span><span class="rv" style="color:var(--gris)">${fmt(maxLegal)}</span></div>
+      <div class="hl hl-v" style="margin-top:12px;font-size:12.5px;">
+        ${pct < IPC_2026
+          ? `✅ Estás aplicando ${(IPC_2026 - pct).toFixed(2)}% menos que el tope legal. Legalmente válido.`
+          : `✅ Estás aplicando exactamente el tope máximo legal del 5.10% para 2026.`}
+      </div>
+    `;
+
+  } else {
+    const avaluo = parseFloat(document.getElementById('avaluo').value);
+    if (!avaluo || avaluo <= 0) { alert('Por favor ingresa el avalúo catastral.'); return; }
+
+    const valorComercialMax = avaluo * 2;
+    const canonMax          = valorComercialMax * 0.01;
+    const canonMinReferencia= avaluo * 0.01;
+
+    body.innerHTML = `
+      <div class="res-row"><span class="rl">Avalúo catastral</span><span class="rv">${fmt(avaluo)}</span></div>
+      <div class="res-row"><span class="rl">Valor comercial máximo (2× avalúo)</span><span class="rv">${fmt(valorComercialMax)}</span></div>
+      <div class="res-sep"></div>
+      <div class="res-row"><span class="rl" style="font-weight:700;color:var(--crema)">Canon máximo legal mensual</span><span class="rv rv-total">${fmt(canonMax)}</span></div>
+      <div class="res-row"><span class="rl">Canon sobre avalúo (referencia mínima)</span><span class="rv" style="color:var(--gris)">${fmt(canonMinReferencia)}</span></div>
+      <div class="hl hl-t" style="margin-top:12px;font-size:12.5px;">
+        📌 El canon real puede estar entre ${fmt(canonMinReferencia)} y ${fmt(canonMax)} según el estado, ubicación y negociación. Si se cobra más de ${fmt(canonMax)}, es ilegal según el Art. 18 Ley 820/2003.
+      </div>
+    `;
+  }
+
+  document.getElementById('res-canon').style.display = 'block';
+  document.getElementById('res-canon').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
